@@ -20,6 +20,41 @@ body {
   padding: 1.25rem 1rem 2rem;
 }
 
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.level-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.level-picker__btn {
+  font: inherit;
+  font-size: 0.78rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.level-picker__btn:hover {
+  opacity: 1;
+  border-color: rgba(110, 231, 255, 0.35);
+}
+
+.level-picker__btn--active {
+  opacity: 1;
+  border-color: rgba(110, 231, 255, 0.55);
+  background: rgba(110, 231, 255, 0.12);
+}
+
 .game__header {
   margin-bottom: 0.75rem;
 }

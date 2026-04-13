@@ -1,12 +1,13 @@
 import type { LevelConfig } from '../game/types';
+import { LEVEL_LENS_RADIUS_PX, unsplashCrop } from './constants';
 
 export const level01: LevelConfig = {
   id: '01',
   title: '第一关 · 三个镜头',
-  imageSrc: 'https://picsum.photos/seed/filtermatch-mvp/640/480',
+  imageSrc: unsplashCrop('photo-1469474968028-56623f02e42e'),
   canvasCssWidth: 420,
   canvasCssHeight: 315,
-  lensRadiusPx: 56,
+  lensRadiusPx: LEVEL_LENS_RADIUS_PX,
   targetStack: [
     { type: 'magnifier', variant: 'A', position: { x: 0.32, y: 0.38 } },
     { type: 'magnifier', variant: 'B', position: { x: 0.62, y: 0.42 } },
