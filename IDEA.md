@@ -17,4 +17,4 @@
 - 为提高难度，可以不预先告知本关使用了哪些滤镜，让玩家从全部可用滤镜中自行选择与摆放。
 - **MVP**：从三种放大镜效果、固定镜头大小、仅控制位移做起。
 
-技术实现与模块划分见 [DESIGNS.md](DESIGNS.md)。
+技术实现与模块划分见 [designs/overview.md](designs/overview.md)；计分与相似度见 [designs/scoring.md](designs/scoring.md)。

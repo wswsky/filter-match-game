@@ -1,6 +1,6 @@
 import type { LevelConfig, MagnifierInstance } from '../game/types';
 import { renderStack } from '../game/render/pipeline';
-import { compareCanvases } from '../game/render/compare';
+import { scoreDragAlignment } from '../game/render/scoreParam';
 
 const VARIANT_LABEL: Record<MagnifierInstance['variant'], string> = {
   A: '镜头 A · 轻放大',
@@ -152,7 +152,13 @@ export async function mountApp(root: HTMLElement, level: LevelConfig): Promise<v
   function redraw() {
     renderStack(canvasTarget, img, level.targetStack, level.lensRadiusPx);
     renderStack(canvasPlayer, img, playerStack, level.lensRadiusPx);
-    const score = compareCanvases(canvasTarget, canvasPlayer);
+    const score = scoreDragAlignment(
+      playerStack,
+      level.targetStack,
+      level.canvasCssWidth,
+      level.canvasCssHeight,
+      level.lensRadiusPx,
+    );
     drawPlayerLensGuides();
     scoreEl.textContent = `相似度 ${score.toFixed(1)} / 100`;
   }
