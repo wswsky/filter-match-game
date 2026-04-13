@@ -2,10 +2,22 @@ import type { LevelConfig, MagnifierInstance } from '../game/types';
 import { renderStack } from '../game/render/pipeline';
 import { scoreDragAlignment } from '../game/render/scoreParam';
 
-const VARIANT_LABEL: Record<MagnifierInstance['variant'], string> = {
+const VARIANT_FULL_LABEL: Record<MagnifierInstance['variant'], string> = {
   A: '镜头 A · 轻放大',
   B: '镜头 B · 强放大',
   C: '镜头 C · 鱼眼',
+};
+
+const VARIANT_SHORT_LABEL: Record<MagnifierInstance['variant'], string> = {
+  A: '镜头 A',
+  B: '镜头 B',
+  C: '镜头 C',
+};
+
+const VARIANT_REVEAL_LABEL: Record<MagnifierInstance['variant'], string> = {
+  A: '轻放大',
+  B: '强放大',
+  C: '鱼眼',
 };
 
 function makeProceduralImage(w: number, h: number): HTMLCanvasElement {
@@ -97,7 +109,6 @@ export async function mountApp(root: HTMLElement, level: LevelConfig): Promise<v
         <h1 class="game__title">Filter Match <span class="game__subtitle">滤镜对齐</span></h1>
         <p class="game__level">${level.title}</p>
       </header>
-      <p class="game__hint">拖动右侧三个彩色环，对齐左侧目标图。镜头 A / B / C 与目标使用相同种类。</p>
       <div class="game__boards">
         <div class="game__panel">
           <span class="game__label">目标</span>
@@ -112,6 +123,18 @@ export async function mountApp(root: HTMLElement, level: LevelConfig): Promise<v
         <div class="game__score" id="score">相似度 —</div>
         <ul class="game__legend" id="legend"></ul>
       </div>
+      <details class="game__hint game__hint--details" id="hint-details">
+        <summary class="game__hintSummary">提示（点开查看）</summary>
+        <div class="game__hintBody">
+          <p class="game__hintText">拖动右侧三个彩色环，对齐左侧目标图。</p>
+          <p class="game__hintText">目标与玩家的镜头种类一一对应（默认不展示镜头类型）。</p>
+          <ul class="game__hintList">
+            <li>${VARIANT_SHORT_LABEL.A}：${VARIANT_REVEAL_LABEL.A}</li>
+            <li>${VARIANT_SHORT_LABEL.B}：${VARIANT_REVEAL_LABEL.B}</li>
+            <li>${VARIANT_SHORT_LABEL.C}：${VARIANT_REVEAL_LABEL.C}</li>
+          </ul>
+        </div>
+      </details>
     </div>
   `;
 
@@ -119,14 +142,30 @@ export async function mountApp(root: HTMLElement, level: LevelConfig): Promise<v
   const canvasPlayer = root.querySelector<HTMLCanvasElement>('#canvas-player')!;
   const scoreEl = root.querySelector<HTMLElement>('#score')!;
   const legendEl = root.querySelector<HTMLElement>('#legend')!;
+  const hintDetailsEl = root.querySelector<HTMLDetailsElement>('#hint-details')!;
 
-  const colors = ['#6ee7ff', '#fbbf24', '#c4b5fd'];
-  legendEl.innerHTML = level.playerStack
-    .map(
-      (s, i) =>
-        `<li><span class="game__swatch" style="background:${colors[i] ?? '#fff'}"></span>${VARIANT_LABEL[s.variant]}</li>`,
-    )
-    .join('');
+  const revealColors = ['#6ee7ff', '#fbbf24', '#c4b5fd'];
+  const concealedColor = 'rgba(255,255,255,0.55)';
+  let isHintOpen = hintDetailsEl.open;
+
+  function getUiColor(i: number): string {
+    return isHintOpen ? (revealColors[i] ?? '#fff') : concealedColor;
+  }
+
+  function getUiLabel(variant: MagnifierInstance['variant']): string {
+    return isHintOpen ? VARIANT_FULL_LABEL[variant] : VARIANT_SHORT_LABEL[variant];
+  }
+
+  function renderLegend() {
+    legendEl.innerHTML = level.playerStack
+      .map(
+        (s, i) =>
+          `<li><span class="game__swatch" style="background:${getUiColor(i)}"></span>${getUiLabel(s.variant)}</li>`,
+      )
+      .join('');
+  }
+
+  renderLegend();
 
   const playerStack = cloneStack(level.playerStack);
   let dragIndex: number | null = null;
@@ -141,7 +180,7 @@ export async function mountApp(root: HTMLElement, level: LevelConfig): Promise<v
     playerStack.forEach((s, i) => {
       ctx.beginPath();
       ctx.arc(s.position.x * w, s.position.y * h, r, 0, Math.PI * 2);
-      ctx.strokeStyle = colors[i] ?? 'rgba(255,255,255,0.5)';
+      ctx.strokeStyle = getUiColor(i);
       ctx.lineWidth = 2;
       ctx.globalAlpha = 0.85;
       ctx.stroke();
@@ -170,6 +209,12 @@ export async function mountApp(root: HTMLElement, level: LevelConfig): Promise<v
       redraw();
     });
   }
+
+  hintDetailsEl.addEventListener('toggle', () => {
+    isHintOpen = hintDetailsEl.open;
+    renderLegend();
+    scheduleRedraw();
+  });
 
   redraw();
 

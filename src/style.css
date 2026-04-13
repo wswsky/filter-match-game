@@ -85,6 +85,44 @@ body {
   max-width: 52ch;
 }
 
+.game__hint--details {
+  opacity: 0.9;
+}
+
+.game__hintSummary {
+  cursor: pointer;
+  user-select: none;
+  display: inline-block;
+  padding: 0.3rem 0.55rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.game__hint--details[open] .game__hintSummary {
+  border-color: rgba(110, 231, 255, 0.35);
+  background: rgba(110, 231, 255, 0.08);
+}
+
+.game__hintBody {
+  margin-top: 0.6rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.game__hintText {
+  margin: 0 0 0.4rem;
+  opacity: 0.85;
+}
+
+.game__hintList {
+  margin: 0.35rem 0 0;
+  padding-left: 1.2rem;
+  opacity: 0.85;
+}
+
 .game__boards {
   display: grid;
   grid-template-columns: 1fr 1fr;
