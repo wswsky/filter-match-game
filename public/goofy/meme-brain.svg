@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
+  <rect width="320" height="240" fill="#141018"/>
+  <text x="160" y="34" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="24" fill="#f2e6ff">EXPANDING LENS</text>
+  <rect x="24" y="52" width="272" height="36" rx="6" fill="#3b2f4a"/>
+  <text x="40" y="76" font-family="Arial,sans-serif" font-size="14" fill="#e8d8ff">play normally</text>
+  <rect x="24" y="96" width="272" height="36" rx="6" fill="#523a6b"/>
+  <text x="40" y="120" font-family="Arial,sans-serif" font-size="14" fill="#f0e4ff">notice the rings</text>
+  <rect x="24" y="140" width="272" height="36" rx="6" fill="#6b4a8f"/>
+  <text x="40" y="164" font-family="Arial,sans-serif" font-size="14" fill="#fff6ff">drag with conviction</text>
+  <rect x="24" y="184" width="272" height="40" rx="6" fill="#8f5fd1"/>
+  <text x="40" y="210" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff">become one with the fish-eye</text>
+</svg>

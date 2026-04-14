@@ -3,7 +3,7 @@ import { LEVEL_LENS_RADIUS_PX, unsplashCrop } from './constants';
 
 export const level01: LevelConfig = {
   id: '01',
-  title: '第一关 · 三个镜头',
+  title: '试玩图 · 山谷',
   imageSrc: unsplashCrop('photo-1469474968028-56623f02e42e'),
   canvasCssWidth: 420,
   canvasCssHeight: 315,

@@ -109,6 +109,18 @@ export async function mountApp(root: HTMLElement, level: LevelConfig): Promise<v
         <h1 class="game__title">Filter Match <span class="game__subtitle">滤镜对齐</span></h1>
         <p class="game__level">${level.title}</p>
       </header>
+      <details class="game__hint game__hint--details" id="hint-details">
+        <summary class="game__hintSummary">提示（点开查看）</summary>
+        <div class="game__hintBody">
+          <p class="game__hintText">拖动右侧三个彩色环，对齐左侧目标图。</p>
+          <p class="game__hintText">目标与玩家的镜头种类一一对应（默认不展示镜头类型）。</p>
+          <ul class="game__hintList">
+            <li>${VARIANT_SHORT_LABEL.A}：${VARIANT_REVEAL_LABEL.A}</li>
+            <li>${VARIANT_SHORT_LABEL.B}：${VARIANT_REVEAL_LABEL.B}</li>
+            <li>${VARIANT_SHORT_LABEL.C}：${VARIANT_REVEAL_LABEL.C}</li>
+          </ul>
+        </div>
+      </details>
       <div class="game__boards">
         <div class="game__panel">
           <span class="game__label">目标</span>
@@ -123,18 +135,6 @@ export async function mountApp(root: HTMLElement, level: LevelConfig): Promise<v
         <div class="game__score" id="score">相似度 —</div>
         <ul class="game__legend" id="legend"></ul>
       </div>
-      <details class="game__hint game__hint--details" id="hint-details">
-        <summary class="game__hintSummary">提示（点开查看）</summary>
-        <div class="game__hintBody">
-          <p class="game__hintText">拖动右侧三个彩色环，对齐左侧目标图。</p>
-          <p class="game__hintText">目标与玩家的镜头种类一一对应（默认不展示镜头类型）。</p>
-          <ul class="game__hintList">
-            <li>${VARIANT_SHORT_LABEL.A}：${VARIANT_REVEAL_LABEL.A}</li>
-            <li>${VARIANT_SHORT_LABEL.B}：${VARIANT_REVEAL_LABEL.B}</li>
-            <li>${VARIANT_SHORT_LABEL.C}：${VARIANT_REVEAL_LABEL.C}</li>
-          </ul>
-        </div>
-      </details>
     </div>
   `;
 

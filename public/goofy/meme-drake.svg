@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
+  <rect width="320" height="120" fill="#6d4c9f"/>
+  <text x="160" y="42" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="22" fill="#ffffff">NO: GUESS RANDOM</text>
+  <text x="160" y="78" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#ead9ff">(chaotic evil)</text>
+  <text x="280" y="70" font-family="Impact,Arial Black,sans-serif" font-size="44" fill="#ffffff" opacity="0.35">X</text>
+  <rect width="320" height="120" y="120" fill="#f2b32c"/>
+  <text x="160" y="162" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="22" fill="#2b1a05">YES: READ THE WARP</text>
+  <text x="160" y="198" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#4a3208">(lawful good)</text>
+  <text x="252" y="198" font-family="Impact,Arial Black,sans-serif" font-size="44" fill="#2b1a05" opacity="0.35">OK</text>
+</svg>

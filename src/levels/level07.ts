@@ -1,10 +1,10 @@
 import type { LevelConfig } from '../game/types';
-import { LEVEL_LENS_RADIUS_PX } from './constants';
+import { LEVEL_LENS_RADIUS_PX, publicAsset } from './constants';
 
 export const level07: LevelConfig = {
   id: '07',
   title: '梗图风 · Doge vibes',
-  imageSrc: '/goofy/meme-doge-vibes.svg',
+  imageSrc: publicAsset('goofy/meme-doge-vibes.svg'),
   canvasCssWidth: 420,
   canvasCssHeight: 315,
   lensRadiusPx: LEVEL_LENS_RADIUS_PX,

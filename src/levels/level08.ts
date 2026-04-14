@@ -1,10 +1,10 @@
 import type { LevelConfig } from '../game/types';
-import { LEVEL_LENS_RADIUS_PX } from './constants';
+import { LEVEL_LENS_RADIUS_PX, publicAsset } from './constants';
 
 export const level08: LevelConfig = {
   id: '08',
   title: '梗图风 · Stonks 线图',
-  imageSrc: '/goofy/meme-stonks.svg',
+  imageSrc: publicAsset('goofy/meme-stonks.svg'),
   canvasCssWidth: 420,
   canvasCssHeight: 315,
   lensRadiusPx: LEVEL_LENS_RADIUS_PX,

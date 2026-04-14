@@ -1,10 +1,10 @@
 import type { LevelConfig } from '../game/types';
-import { LEVEL_LENS_RADIUS_PX } from './constants';
+import { LEVEL_LENS_RADIUS_PX, publicAsset } from './constants';
 
 export const level10: LevelConfig = {
   id: '10',
   title: '梗图风 · Drake 二选一',
-  imageSrc: '/goofy/meme-drake.svg',
+  imageSrc: publicAsset('goofy/meme-drake.svg'),
   canvasCssWidth: 420,
   canvasCssHeight: 315,
   lensRadiusPx: LEVEL_LENS_RADIUS_PX,

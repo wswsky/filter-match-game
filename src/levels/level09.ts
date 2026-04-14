@@ -1,10 +1,10 @@
 import type { LevelConfig } from '../game/types';
-import { LEVEL_LENS_RADIUS_PX } from './constants';
+import { LEVEL_LENS_RADIUS_PX, publicAsset } from './constants';
 
 export const level09: LevelConfig = {
   id: '09',
   title: '梗图风 · 脑子升级',
-  imageSrc: '/goofy/meme-brain.svg',
+  imageSrc: publicAsset('goofy/meme-brain.svg'),
   canvasCssWidth: 420,
   canvasCssHeight: 315,
   lensRadiusPx: LEVEL_LENS_RADIUS_PX,
